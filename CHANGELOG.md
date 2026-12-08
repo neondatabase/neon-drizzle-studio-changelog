@@ -2,6 +2,15 @@
 
 This changelog documents updates and fixes for the Drizzle Studio integration that powers the **Tables** page in the Neon Console.
 
+## 1.9.0
+
+- Table content now appears on screen much faster(~5x). We’ve reworked introspection to be incremental, so Studio no longer needs to read the entire schema before opening.
+- After altering a table, Studio reloads only the affected parts instead of the entire schema.
+- Computing schema changes no longer freezes the page - it now runs in a background worker.
+- The sidebar can now display each table’s size and sort tables by size.
+- Reduced the Studio bundle size(~33%).
+- Reduced main-thread blocking(~87%).
+
 ## 1.8.1
 
 - Fixed the column introspection query to avoid using a subquery for each column's `seqId`.
